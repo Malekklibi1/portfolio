@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malek Klibi — Game Developer & AI Engineer</title>
+  <meta name="description" content="Portfolio of Malek Klibi — Game Developer and AI Engineer specializing in smart, seamless gameplay and security-first AI systems.">
+  <meta property="og:title" content="Malek Klibi | Game Developer & AI Engineer">
+  <meta property="og:description" content="Game Developer at TNT STUDIO LTD. AI-driven gameplay, anti-cheat systems, and multiplayer architecture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://malekklibi1.github.io/Portfolio/">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <!-- ===== BOOT SEQUENCE ===== -->
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">
+        <img src="./assets/images/logo.ico" alt="" class="boot-logo-img">
+      </div>
+      <div class="boot-text">
+        <p class="boot-line" data-delay="200">SYSTEM BOOT v2.6.0</p>
+        <p class="boot-line" data-delay="500">Loading modules...</p>
+        <p class="boot-line" data-delay="900">[ OK ] Game Engine initialized</p>
+        <p class="boot-line" data-delay="1200">[ OK ] AI Systems online</p>
+        <p class="boot-line" data-delay="1500">[ OK ] Security protocols active</p>
+        <p class="boot-line accent" data-delay="1900">WELCOME, PLAYER.</p>
+      </div>
+      <div class="boot-progress">
+        <div class="boot-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <!-- ===== ACHIEVEMENT TOAST ===== -->
+  <div class="achievement-container" id="achievement-container"></div>
+
+  <!-- ===== SOUND TOGGLE ===== -->
+  <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound">
+    <ion-icon name="volume-mute-outline" id="sound-icon"></ion-icon>
+  </button>
+
+  <!-- ===== PARTICLE CANVAS ===== -->
+  <canvas class="particle-canvas" id="particle-canvas"></canvas>
+
+  <div class="page-gradient-overlay"></div>
+
+  <!-- ===== PAGE TRANSITION OVERLAY ===== -->
+  <div class="page-transition" id="page-transition">
+    <div class="transition-scanline"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="./assets/images/my-avatar.jpg" alt="Malek Klibi" width="80" height="80">
+        </figure>
+        <div class="info-content">
+          <h1 class="name">Malek Klibi</h1>
+          <p class="title">Game Developer</p>
+          <p class="subtitle">AI Engineer</p>
+        </div>
+        <button class="info_more-btn" data-sidebar-btn>
+          <ion-icon name="chevron-down"></ion-icon>
+          <span>Show Contacts</span>
+        </button>
+      </div>
+
+      <div class="sidebar-info_more">
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+          <li class="contact-item">
+            <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:malekklibi5@gmail.com" class="contact-link">malekklibi5@gmail.com</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box"><ion-icon name="location-outline"></ion-icon></div>
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+              <address class="contact-link">Tunisia</address>
+            </div>
+          </li>
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+          <li><a href="https://www.linkedin.com/in/malek-klibi/" class="social-link" target="_blank" rel="noopener"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+          <li><a href="https://github.com/malekklibi1" class="social-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon></a></li>
+          <li><a href="https://www.youtube.com/@malekklibi1" class="social-link" target="_blank" rel="noopener"><ion-icon name="logo-youtube"></ion-icon></a></li>
+          <li><a href="https://malekklibi.itch.io/" class="social-link" target="_blank" rel="noopener"><ion-icon name="game-controller-outline"></ion-icon></a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- ===== NAVBAR ===== -->
+      <nav class="navbar">
+        <ul class="navbar-list">
+          <li><button class="navbar-link active" data-nav-link>About</button></li>
+          <li><button class="navbar-link" data-nav-link>Resume</button></li>
+          <li><button class="navbar-link" data-nav-link>Projects</button></li>
+          <li><button class="navbar-link" data-nav-link>Contact</button></li>
+        </ul>
+      </nav>
+
+      <!-- ===== ABOUT ===== -->
+      <article class="about active" data-page="about">
+
+        <div class="hero-banner">
+          <img src="./assets/images/banner.jpg" alt="TNT Studio Banner">
+        </div>
+        <header class="hero-header">
+          <h2 class="hero-title">Game Developer &amp; <span class="gradient-text">AI Engineer</span></h2>
+          <p class="hero-subtitle">I build smart, seamless gameplay experiences. Unlike most developers, I prioritize Security from day one — ensuring that the intelligent systems I build remain fair and robust.</p>
+          <div class="hero-tags">
+            <span class="tag">Unity / C#</span>
+            <span class="tag">AI / ML</span>
+            <span class="tag">Multiplayer</span>
+            <span class="tag">Anti-Cheat</span>
+            <span class="tag">Security</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" data-nav-link-to="projects"><ion-icon name="grid-outline"></ion-icon> View Projects</a>
+            <a href="https://www.linkedin.com/in/malek-klibi/" class="btn btn-ghost" target="_blank" rel="noopener"><ion-icon name="logo-linkedin"></ion-icon> LinkedIn</a>
+          </div>
+        </header>
+
+        <section class="service">
+          <h3 class="h3 service-title">What I Do</h3>
+          <ul class="service-list">
+            <li class="service-item">
+              <div class="service-icon-box"><ion-icon name="game-controller-outline" style="font-size:24px;color:var(--accent)"></ion-icon></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Game Development</h4>
+                <p class="service-item-text">Building multiplayer and single-player games in Unity, focusing on performance and anti-cheat systems.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><ion-icon name="hardware-chip-outline" style="font-size:24px;color:var(--accent)"></ion-icon></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">AI Engineering</h4>
+                <p class="service-item-text">Designing intelligent game systems using machine learning with security-first architecture.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><ion-icon name="shield-checkmark-outline" style="font-size:24px;color:var(--accent)"></ion-icon></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Game Security</h4>
+                <p class="service-item-text">Implementing anti-cheat measures, secure multiplayer architecture, and fair-play systems that protect competitive integrity.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><ion-icon name="people-outline" style="font-size:24px;color:var(--accent)"></ion-icon></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Multiplayer Systems</h4>
+                <p class="service-item-text">Architecting real-time networked gameplay, handling state synchronization, lag compensation, and server authority.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </article>
+
+      <!-- ===== RESUME ===== -->
+      <article class="resume" data-page="resume">
+
+        <h2 class="h2 article-title">Resume</h2>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <ion-icon name="briefcase-outline" style="font-size:20px;color:var(--accent)"></ion-icon>
+            <h3 class="h3">Experience</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Game Developer — TNT STUDIO LTD</h4>
+              <span>June 2026 — Present</span>
+              <p class="timeline-text">Full-time game developer working on multiplayer game systems. Building networked gameplay, integrating AI systems, and implementing security-first architecture. Part of NVIDIA Inception program.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Game Developer Intern — TNT STUDIO LTD</h4>
+              <span>Feb 2026 — June 2026</span>
+              <p class="timeline-text">Internship focused on Unity game development, multiplayer networking, and AI integration. Contributed to core gameplay systems and security implementations.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <ion-icon name="school-outline" style="font-size:20px;color:var(--accent)"></ion-icon>
+            <h3 class="h3">Education</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">ISAMM — Multimedia &amp; Digital Arts</h4>
+              <span>2022 — 2026</span>
+              <p class="timeline-text">Studied multimedia engineering with focus on game development, interactive media, and AI applications. Completed multiple game projects as part of curriculum.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="skill">
+          <h3 class="h3 skills-title">Skills</h3>
+          <ul class="skills-list content-card">
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">Unity / C#</h5><data value="90">90%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:90%"></div></div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">Multiplayer Networking</h5><data value="80">80%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:80%"></div></div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">AI / Machine Learning</h5><data value="75">75%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:75%"></div></div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">Python</h5><data value="80">80%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:80%"></div></div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">Game Security</h5><data value="70">70%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:70%"></div></div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper"><h5 class="h5">Git / Version Control</h5><data value="75">75%</data></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width:75%"></div></div>
+            </li>
+          </ul>
+        </section>
+
+      </article>
+
+      <!-- ===== PROJECTS ===== -->
+      <article class="projects" data-page="projects">
+
+        <h2 class="h2 article-title">Projects</h2>
+        <p class="section-subtitle">Games and AI projects I've built</p>
+
+        <section class="projects-content">
+
+          <div class="filter-select-box">
+            <button class="filter-select" data-select>
+              <span class="select-value" data-select-value>All</span>
+              <ion-icon name="chevron-down" class="select-icon"></ion-icon>
+            </button>
+            <ul class="select-list">
+              <li class="select-item"><button data-select-item>All</button></li>
+              <li class="select-item"><button data-select-item>Games</button></li>
+              <li class="select-item"><button data-select-item>AI</button></li>
+            </ul>
+          </div>
+
+          <ul class="project-list">
+
+            <!-- Scrap Arena -->
+            <li class="project-item active" data-filter-item data-category="games">
+              <a href="#" data-project-item
+                data-title="Scrap Arena"
+                data-category="Multiplayer Game — Personal Project"
+                data-description="Online multiplayer arena game built with Unity. Features real-time PvP combat, server-authoritative architecture, and anti-cheat systems."
+                data-tech="Unity, C#, Multiplayer"
+                data-image="./assets/images/thumb-scrap-arena.png"
+                data-demo="./assets/iframes/scrap-arena/index.html"
+                data-itch="https://malekklibi.itch.io/scrap-arena">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-scrap-arena.png" alt="Scrap Arena" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">Scrap Arena</h3>
+                <p class="project-category">Multiplayer Game</p>
+              </a>
+            </li>
+
+            <!-- EcoRise -->
+            <li class="project-item active" data-filter-item data-category="games">
+              <a href="#" data-project-item
+                data-title="EcoRise"
+                data-category="Serious Game — Academic Project"
+                data-description="Educational serious game about environmental sustainability and ecological systems. Players manage resources and make decisions that affect virtual ecosystems, learning about environmental impact through gameplay."
+                data-tech="Unity, C#, Game Design"
+                data-image="./assets/images/thumb-ecorise.jpg"
+                data-video="https://www.youtube.com/embed/zY_idaLmeXI">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-ecorise.jpg" alt="EcoRise" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">EcoRise</h3>
+                <p class="project-category">Serious Game</p>
+              </a>
+            </li>
+
+            <!-- Fighter Jet -->
+            <li class="project-item active" data-filter-item data-category="games">
+              <a href="#" data-project-item
+                data-title="Fighter Jet"
+                data-category="Arcade Game — Personal Project"
+                data-description="Fast-paced aerial combat game with arcade-style mechanics. Features fluid flight controls, enemy AI patterns, and progressive difficulty. Built as a personal project to explore physics-based movement and AI behavior trees."
+                data-tech="Unity, C#, Physics, AI"
+                data-image="./assets/images/thumb-fighter-jet.jpg"
+                data-video="https://www.youtube.com/embed/lQK5wBXkwds">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-fighter-jet.jpg" alt="Fighter Jet" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">Fighter Jet</h3>
+                <p class="project-category">Arcade Game</p>
+              </a>
+            </li>
+
+            <!-- Seeds of Change -->
+            <li class="project-item active" data-filter-item data-category="games">
+              <a href="#" data-project-item
+                data-title="Seeds of Change"
+                data-category="Narrative Game — Academic Project"
+                data-description="Story-driven game exploring themes of growth and transformation. Features branching narratives, character development systems, and environmental storytelling. Built as an academic project focused on narrative design."
+                data-tech="Unity, C#, Narrative Design"
+                data-image="./assets/images/thumb-seeds.jpg"
+                data-video="https://www.youtube.com/embed/X6SMs5cc6Fc">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-seeds.jpg" alt="Seeds of Change" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">Seeds of Change</h3>
+                <p class="project-category">Narrative Game</p>
+              </a>
+            </li>
+
+            <!-- Bridging AI Paradigms -->
+            <li class="project-item active" data-filter-item data-category="ai">
+              <a href="#" data-project-item
+                data-title="Bridging AI Paradigms"
+                data-category="AI Research — Academic Project"
+                data-description="Research project exploring the integration of different AI paradigms — combining symbolic AI with neural networks for game applications. Investigated how hybrid approaches can create more robust and explainable game AI."
+                data-tech="Python, TensorFlow, AI Research"
+                data-image="./assets/images/thumb-bridging-ai.jpg"
+                data-video="https://www.youtube.com/embed/-XDAd_yX0o4">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-bridging-ai.jpg" alt="Bridging AI Paradigms" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">Bridging AI Paradigms</h3>
+                <p class="project-category">AI Research</p>
+              </a>
+            </li>
+
+            <!-- The Last Harvest -->
+            <li class="project-item active" data-filter-item data-category="games">
+              <a href="#" data-project-item
+                data-title="The Last Harvest"
+                data-category="Survival Game — Academic Project"
+                data-description="Survival game set in a post-apocalyptic world where players must manage resources, grow food, and defend against threats. Features crafting systems, day/night cycles, and procedural challenge generation."
+                data-tech="Unity, C#, Procedural Generation"
+                data-image="./assets/images/thumb-last-harvest.jpg"
+                data-video="https://www.youtube.com/embed/LSdBj61lkw0">
+                <figure class="project-img">
+                  <img src="./assets/images/thumb-last-harvest.jpg" alt="The Last Harvest" loading="lazy">
+                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                </figure>
+                <h3 class="project-title">The Last Harvest</h3>
+                <p class="project-category">Survival Game</p>
+              </a>
+            </li>
+
+          </ul>
+        </section>
+
+      </article>
+
+      <!-- ===== CONTACT ===== -->
+      <article class="contact" data-page="contact">
+
+        <h2 class="h2 article-title">Contact</h2>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d408986.7!2d10.0!3d36.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd337f5e7ef543%3A0xd671924e714a0275!2sTunis!5e0!3m2!1sen!2stn!4v1" loading="lazy"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+          <h3 class="h3 form-title">Get in Touch</h3>
+          <form action="#" class="form" data-form>
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+            </div>
+            <textarea name="message" class="form-input" placeholder="Your message" required data-form-input></textarea>
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </section>
+
+      </article>
+
+    </div>
+
+  </div>
+
+  <!-- ===== PROJECT MODAL ===== -->
+  <div class="modal-container" data-modal-container>
+    <div class="project-modal">
+      <button class="modal-close-btn" data-modal-close-btn>
+        <ion-icon name="close"></ion-icon>
+      </button>
+      <div class="modal-content">
+        <div class="modal-gallery-wrapper">
+          <div class="modal-project-img">
+            <img src="" alt="" data-modal-img>
+          </div>
+          <div class="modal-video-container" data-modal-video-container style="display:none;">
+            <a href="#" class="video-thumbnail" target="_blank" rel="noopener" data-modal-video-link>
+              <img src="" alt="Watch video" data-modal-video-thumb>
+              <div class="video-play-btn"><ion-icon name="play-circle"></ion-icon></div>
+            </a>
+          </div>
+        </div>
+        <div class="modal-info">
+          <h3 class="modal-title" data-modal-title></h3>
+          <p class="modal-category" data-modal-category></p>
+          <p class="modal-text" data-modal-text></p>
+          <p class="modal-tech" data-modal-tech></p>
+          <div class="modal-buttons" data-modal-buttons></div>
+        </div>
+        <div class="modal-demo-container" data-modal-demo-container style="display:none;">
+          <div class="demo-wrapper">
+            <iframe src="" data-modal-demo-iframe allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" data-overlay></div>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="./assets/js/script.js"></script>
+
+</body>
+</html>
